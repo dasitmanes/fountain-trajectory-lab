@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>落点实验室 · 喷泉抛体运动</title>
+<link rel="stylesheet" href="style.css"><link rel="icon" href="data:,">
+</head>
+<body>
+<header><strong><svg width="38" height="32" viewBox="0 0 38 32" fill="none" stroke="currentColor" stroke-width="3"><path d="M3 26Q10 -18 34 26M3 26Q19 1 34 26"/><circle cx="23" cy="6" r="3" fill="currentColor" stroke="none"/></svg>落点实验室</strong><span>物理实验室　/　抛体运动</span></header>
+<main>
+<div class="intro"><div><h1>喷泉落点实验</h1><p>调节喷嘴，让水滴越过花坛，落入接水槽。</p></div><button id="reset">↺　恢复初始值</button></div>
+<section>
+<article>
+<div class="bar"><h2>飞行轨迹</h2><output id="hit" aria-live="polite"></output></div>
+<div class="key"><span>解析轨迹</span><span>定步长采样</span><span>瞬时速度</span></div>
+<canvas id="plot" aria-label="水滴在水平距离和高度坐标系中的抛物线，橘色箭头指向速度方向"></canvas>
+<div class="timeline"><button id="play">▶　播放</button><input type="range" id="time" aria-label="飞行时间" min="0" max="2" step="any" value="0"><output id="clock">0.000 s</output></div>
+<div class="actions"><button id="start">发射点</button><button id="peak">最高点</button><button id="end">落地点</button></div>
+<table><caption>当前坐标与速度</caption><thead><tr><th>水平 x (m)</th><th>高度 y (m)</th><th>水平 vₓ (m/s)</th><th>竖直 vᵧ (m/s)</th></tr></thead><tbody><tr id="coords"><td></td><td></td><td></td><td></td></tr></tbody></table>
+</article>
+<aside><h2>喷口设置</h2>
+<div class="tabs"><button id="components" aria-pressed="true">速度分量</button><button id="polar" aria-pressed="false">速度与角度</button></div>
+<div id="fields"></div>
+<div class="basin"><h2>接水槽</h2><div class="actions"><button id="A">A · 5.9–6.1 m</button><button id="B">B · 6.2–6.4 m</button></div><div id="position"></div><p id="limits"></p></div>
+<div id="warning" role="alert"></div></aside>
+</section>
+<article class="analysis"><div class="bar"><h2>落点误差对照</h2><button id="export">下载 CSV ↓</button></div>
+<div class="stats" id="stats"></div>
+<p id="explain"></p><div id="comparison"></div>
+<details><summary>查看模型与计算方法</summary><p>以喷口为原点，忽略风和空气阻力，槽口与喷口等高。水平方向匀速，竖直方向受恒定重力。图中蓝线表示解析运动，空心点与细线为固定间隔取样和连线。时间指针与速度箭头取解析值。</p><p>x = vₓt，y = vᵧ₀t − gt²/2。飞行时间 T = 2vᵧ₀/g，射程 R = vₓT。插值时刻 t* = t₁ + (t₂ − t₁)y₁/(y₁ − y₂)。从离地后首次过零的一对采样计算落点。按解析落点与槽口闭区间判断是否命中。</p></details>
+</article>
+<footer>理想无阻力模型　·　等高起落　·　全部数据为教学模拟</footer>
+</main><script type="module" src="app.mjs"></script></body></html>

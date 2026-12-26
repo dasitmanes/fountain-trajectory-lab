@@ -1,0 +1,21 @@
+Node v24.16.0 / win32 x64 / fresh copy, no install
+$ node --test
+✔ 解析顶点、首个正根与落点 (1.0079ms)
+✔ 槽口为闭区间，移动不改变射程 (1.6223ms)
+✔ PHY-05 跨零点插值与步长对照 (0.298ms)
+✔ 所有喷口与全部整数百分秒步长均不绘制地下点 (1.8774ms)
+✔ 拒绝非法值、零重力与非上抛 (0.441ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 97.8935
+
+$ PORT=4193 node server.mjs
+http://127.0.0.1:4193/
+GET / 200
+style.css 200
+app.mjs 200

@@ -1,0 +1,94 @@
+{
+  "environment": "Windows, Node 24.16.0, Edge Microsoft Edge 159.0.4402.78",
+  "method": "自动断言与浏览器人工复核，按编号独立复验。",
+  "rows": [
+    {
+      "key": "V1",
+      "step": "在 390 和 1280 宽度打开首页",
+      "expect": "横纵坐标轴及米制单位清晰",
+      "observed": "两张截图坐标刻度可见",
+      "evidence": "evidence/390.png + evidence/1280.png",
+      "pass": true
+    },
+    {
+      "key": "V2",
+      "step": "观察落地点与末段轨迹",
+      "expect": "水滴轨迹不穿入地面",
+      "observed": "末点高度 0，轨迹截断",
+      "evidence": "evidence/1280.png",
+      "pass": true
+    },
+    {
+      "key": "V3",
+      "step": "读取根元素 scrollWidth 减 clientWidth",
+      "expect": "两视口均为 0 px",
+      "observed": "0 / 0 px",
+      "evidence": "evidence/browser-results.json",
+      "pass": true
+    },
+    {
+      "key": "F1",
+      "step": "默认值播放后暂停，拖回顶点",
+      "expect": "时间、轨迹、坐标和速度箭头同步；暂停时静止",
+      "observed": "顶点时间 1.00 s，纵速 0",
+      "evidence": "evidence/browser-results.json",
+      "pass": true
+    },
+    {
+      "key": "F2",
+      "step": "槽 A 切换至槽 B",
+      "expect": "判定从命中变为未命中，轨迹参数不变",
+      "observed": "A 命中，B 未命中，射程均为 6 m",
+      "evidence": "evidence/browser-results.json",
+      "pass": true
+    },
+    {
+      "key": "F3",
+      "step": "起点播放到结束并重置",
+      "expect": "首个零点不停止，落地停止，重置回发射点",
+      "observed": "正时间落地；恢复初值可重新操作",
+      "evidence": "evidence/browser-results.json",
+      "pass": true
+    },
+    {
+      "key": "F4",
+      "step": "输入步长 0 或 0.21 并尝试运行",
+      "expect": "无效值不能启动新一轮计算",
+      "observed": "非法步长单测通过，0.21 禁止播放",
+      "evidence": "clean-run.txt",
+      "pass": true
+    },
+    {
+      "key": "Q1",
+      "step": "输入 vx=3、vy=10、g=10，定位 1 秒",
+      "expect": "坐标为 (3,5) 米，容差 0.001 米",
+      "observed": "(3.00,5.00) m",
+      "evidence": "clean-run.txt",
+      "pass": true
+    },
+    {
+      "key": "Q2",
+      "step": "同样输入到落地",
+      "expect": "正根 2 秒，解析射程 6 米，容差 0.001",
+      "observed": "2.000 s / 6.0000 m",
+      "evidence": "evidence/landing.csv",
+      "pass": true
+    },
+    {
+      "key": "Q3",
+      "step": "PHY-05 依次设置 0.03 和 0.05 秒步长",
+      "expect": "两次解析射程均为 6 米，插值水平误差均小于 0.01 米",
+      "observed": "误差 0.0003015075 m / 0 m",
+      "evidence": "evidence/landing.csv",
+      "pass": true
+    },
+    {
+      "key": "Q4",
+      "step": "检查 1.98 与 2.01 秒处的带符号高度",
+      "expect": "分别为 0.198 与 -0.1005 米，误差小于 0.00001 米",
+      "observed": "0.198 m / −0.1005 m",
+      "evidence": "evidence/landing.csv",
+      "pass": true
+    }
+  ]
+}
